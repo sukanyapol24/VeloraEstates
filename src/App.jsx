@@ -838,8 +838,17 @@ function ThemeToggle({ theme, setTheme }) {
 
 function Modal({ title, children, onClose, theme }) {
   useEffect(() => {
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
+    if (scrollbarWidth) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    return () => { 
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = ""; 
+      document.body.style.paddingRight = "";
+    };
   }, []);
   const modalBg = theme === "light" ? "#faf8f4" : "#0e0e0e";
   const modalBorder = theme === "light" ? "#e0dcd4" : "#1e1e1e";
@@ -1101,6 +1110,17 @@ function ContactPage({ prefill = {}, theme }) {
 
   const handleSubmit = () => {
     if (!form.name || !form.email) return;
+    
+    // Create WhatsApp message
+    const whatsappPhone = "918088147241";
+    const message = `Hi, I'm interested in a property.\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nBudget: ${form.budget}\nMessage: ${form.message}`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodedMessage}`;
+    
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, '_blank');
+    
+    // Show thank you message
     setSubmitted(true);
   };
 
